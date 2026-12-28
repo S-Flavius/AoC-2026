@@ -1,21 +1,34 @@
 fun main() {
     fun part1(input: List<String>): Int {
-        return input.size
+        val numbersWithCount = mutableMapOf<Int, Int>()
+
+        for (num in input) {
+            val numberToInt = num.toInt()
+            numbersWithCount[numberToInt] = numbersWithCount.getOrDefault(numberToInt, 0) + 1
+        }
+
+        return numbersWithCount.toList()
+            .sortedByDescending { (key, value) -> value }.subList(0,3).toMap().keys.reduce { acc, i -> acc * i }
     }
 
     fun part2(input: List<String>): Int {
-        return input.size
+        val numbersWithCount = mutableMapOf<Int, Int>()
+
+        for (num in input) {
+            val numberToInt = num.toInt()
+            numbersWithCount[numberToInt] = numbersWithCount.getOrDefault(numberToInt, 0) + 1
+        }
+
+        return numbersWithCount.toList()
+            .sortedBy { (key, value) -> value }.subList(0,3).toMap().keys.reduce { acc, i -> acc * i }
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    val testInput = readInput("day01_test")
+    check(part1(testInput) == 186276)
+    check(part2(testInput) == 193050)
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
+    val input = readInput("day01")
+    println(part1(input))
+    println(part2(input))
 
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
 }
